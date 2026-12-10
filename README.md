@@ -95,18 +95,18 @@ network  ──(VPC, 서브넷)──▶  platform  ──(ALB 대상 그룹, DB
 
 ## 2. 내 환경에 맞게 바꿀 값
 
-저장소를 fork하거나 복사했다면, 배포 전에 아래 자리 표시를 자신의 값으로 바꾼다. 각 파일에는 주석으로 원래 형태(`# bucket = ...{UNIQUE-S3BUCKET-PREFIX}`)가 남아 있다.
+저장소를 fork하거나 복사했다면, 배포 전에 아래 자리 표시를 자신의 값으로 바꾼다. 각 파일에는 주석으로 원래 형태(`# bucket = ...kdt-14`)가 남아 있다.
 
-### ① S3 버킷 이름 — `{UNIQUE-S3BUCKET-PREFIX}`
+### ① S3 버킷 이름 — `kdt-14`
 
 S3 버킷 이름은 **전 세계 모든 AWS 계정에서 고유**해야 한다. 다른 수강생과 겹치지 않는 값(예: GitHub 계정 이름)으로 바꾼다.
 
 | 파일 | 버킷 | 용도 |
 |------|------|------|
-| `infra/bootstrap/locals.tf` | `…-tfstate-{UNIQUE-S3BUCKET-PREFIX}` | state 버킷을 **생성** |
+| `infra/bootstrap/locals.tf` | `…-tfstate-kdt-14` | state 버킷을 **생성** |
 | `infra/global/providers.tf` | 같은 이름 | global의 state 저장 위치 |
 | `infra/core/providers.tf` | 같은 이름 | core의 state 저장 위치 |
-| `infra/core/modules/platform/locals.tf` | `…-app-{UNIQUE-S3BUCKET-PREFIX}` | Gallery 업로드 이미지 버킷 |
+| `infra/core/modules/platform/locals.tf` | `…-app-kdt-14` | Gallery 업로드 이미지 버킷 |
 
 > ⚠️ 위 세 파일(bootstrap · global · core providers)의 state 버킷 이름은 **반드시 같아야** 한다. 하나라도 다르면 `terraform init` 이 버킷을 찾지 못한다.
 
@@ -154,7 +154,7 @@ $ tf apply
 ```
 
 - bootstrap의 state는 로컬 파일(`infra/bootstrap/terraform.tfstate`)로 남는다. `.gitignore` 로 커밋되지 않으므로 **지우지 않게 주의**한다. 이 파일이 없으면 Terraform으로 버킷을 관리할 수 없다(버킷 자체는 그대로 있다).
-- 버킷 이름이 이미 사용 중이라는 오류(`BucketAlreadyExists`)가 나면 `{UNIQUE-S3BUCKET-PREFIX}` 를 다른 값으로 바꾼다.
+- 버킷 이름이 이미 사용 중이라는 오류(`BucketAlreadyExists`)가 나면 `kdt-14` 를 다른 값으로 바꾼다.
 
 ### ② global — OIDC provider · CI 역할 (로컬, 처음 한 번)
 
